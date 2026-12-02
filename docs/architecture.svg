@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">ShopLedger architecture and order placement</title>
+  <desc id="desc">Browser, Express server, four routers, ten library modules, configuration, and JSON storage. Numbered steps trace checkout from browser submission through persistence and the response. Purple identifies ticket scope.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#64748b"/>
+    </marker>
+    <style>
+      text{font-family:system-ui,sans-serif;fill:#17263e;font-size:14px}
+      .title{font-size:32px;font-weight:750}.subtitle{font-size:15px;fill:#42536c}
+      .heading{font-size:14px;font-weight:750;letter-spacing:1px;fill:#42536c}
+      .file{font-size:16px;font-weight:700}.detail{font-size:13px;fill:#42536c}
+      .step{font-size:15px;font-weight:700}.card{fill:white;stroke:#c5d0df}
+      .ticket{fill:#efe8ff;stroke:#8258c5}.ticket-text{fill:#512890;font-weight:700}
+      .edge{fill:none;stroke:#64748b;stroke-width:1.6;marker-end:url(#arrow)}
+      .bubble{fill:#155e75}.number{font-weight:750;fill:white;text-anchor:middle;font-size:13px}
+    </style>
+  </defs>
+  <rect width="1200" height="800" fill="#f4f7fb"/>
+  <text x="32" y="49" class="title">ShopLedger architecture</text>
+  <text x="32" y="76" class="subtitle">Point of sale, Khata credit ledger and printable GST invoices</text>
+  <rect x="978" y="34" width="18" height="18" rx="4" class="ticket"/>
+  <text x="1006" y="48" class="ticket-text">Ticket scope</text>
+
+  <text x="32" y="119" class="heading">BROWSER &amp; EXPRESS</text>
+  <text x="303" y="119" class="heading">ROUTERS UNDER /api</text>
+  <text x="570" y="119" class="heading">LIBRARY MODULES</text>
+  <text x="879" y="119" class="heading">PLACE AN ORDER</text>
+
+  <path class="edge" d="M139 197V219"/>
+  <path class="edge" d="M246 257H274V176H303"/>
+  <path class="edge" d="M274 253H303"/>
+  <path class="edge" d="M274 257V330H303"/>
+  <path class="edge" d="M274 330V407H303"/>
+  <path class="edge" d="M139 503V479"/>
+
+  <rect x="32" y="137" width="214" height="60" rx="9" class="card"/>
+  <text x="46" y="160" class="file">public/</text>
+  <text x="46" y="181" class="detail">Browser UI · index.html, js/app.js</text>
+  <rect x="32" y="219" width="214" height="103" rx="9" class="card"/>
+  <text x="46" y="244" class="file">server.js</text>
+  <text x="46" y="265" class="detail">Serves public/ and parses JSON</text>
+  <text x="46" y="285" class="detail">Mounts four routers at /api</text>
+  <text x="46" y="305" class="detail">Handles /orders/:id/invoice</text>
+
+  <rect x="32" y="394" width="214" height="85" rx="9" class="card"/>
+  <text x="46" y="419" class="file">config.js</text>
+  <text x="46" y="440" class="detail">Port, shop, tax, inventory,</text>
+  <text x="46" y="460" class="detail">coupons and admin settings</text>
+  <rect x="32" y="503" width="214" height="74" rx="9" class="card"/>
+  <text x="46" y="529" class="file">Uses config.js</text>
+  <text x="46" y="551" class="detail">Server, reports router, and</text>
+  <text x="46" y="568" class="detail">inventory, coupons, tax, invoice</text>
+
+  <rect x="303" y="144" width="233" height="64" rx="9" class="card"/>
+  <text x="317" y="169" class="file">routes/products.js</text>
+  <text x="317" y="190" class="detail">Catalog and coupons</text>
+  <rect x="303" y="221" width="233" height="64" rx="9" class="card"/>
+  <text x="317" y="246" class="file">routes/orders.js</text>
+  <text x="317" y="267" class="detail">List, get, place and cancel orders</text>
+  <rect x="303" y="298" width="233" height="64" rx="9" class="ticket"/>
+  <text x="317" y="323" class="file ticket-text">routes/customers.js</text>
+  <text x="317" y="344" class="detail">List customers and settle balances</text>
+  <rect x="303" y="375" width="233" height="64" rx="9" class="card"/>
+  <text x="317" y="400" class="file">routes/reports.js</text>
+  <text x="317" y="421" class="detail">Reports, pricing preview, export</text>
+  <rect x="303" y="463" width="233" height="114" rx="9" class="card"/>
+  <text x="317" y="488" class="step">Other router calls</text>
+  <text x="317" y="510" class="detail">Products → inventory, tax, coupons</text>
+  <text x="317" y="530" class="detail">Customers → ledger</text>
+  <text x="317" y="550" class="detail">Reports → reports, pricing, coupons</text>
+  <text x="317" y="568" class="detail">All four routers use store</text>
+
+  <rect x="570" y="137" width="275" height="44" rx="7" class="card"/>
+  <text x="582" y="156" class="file">lib/inventory.js</text>
+  <text x="582" y="174" class="detail">Stock lookup, checks and reservation</text>
+  <rect x="570" y="188" width="275" height="44" rx="7" class="card"/>
+  <text x="582" y="207" class="file">lib/pricing.js</text>
+  <text x="582" y="225" class="detail">Checkout totals → coupons and tax</text>
+  <rect x="570" y="239" width="133" height="44" rx="7" class="card"/>
+  <text x="580" y="258" class="file">lib/coupons.js</text>
+  <text x="580" y="276" class="detail">Coupon rules</text>
+  <rect x="711" y="239" width="134" height="44" rx="7" class="card"/>
+  <text x="721" y="258" class="file">lib/tax.js</text>
+  <text x="721" y="276" class="detail">HSN rates, GST split</text>
+  <rect x="570" y="290" width="275" height="44" rx="7" class="ticket"/>
+  <text x="582" y="309" class="file ticket-text">lib/ledger.js</text>
+  <text x="582" y="327" class="detail">Credit and settlements → dates</text>
+  <rect x="570" y="341" width="275" height="60" rx="7" class="card"/>
+  <text x="582" y="360" class="file">lib/orders.js</text>
+  <rect x="754" y="348" width="80" height="21" rx="4" class="ticket"/>
+  <text x="774" y="363" class="ticket-text">list()</text>
+  <text x="582" y="387" class="detail">add(), get(), cancel() · uses dates</text>
+  <rect x="570" y="408" width="275" height="44" rx="7" class="ticket"/>
+  <text x="582" y="427" class="file ticket-text">lib/dates.js</text>
+  <text x="582" y="445" class="detail">Dates, range-filter keys and fiscal year</text>
+  <rect x="570" y="459" width="275" height="44" rx="7" class="card"/>
+  <text x="582" y="478" class="file">lib/reports.js</text>
+  <text x="582" y="496" class="detail">Uses inventory, ledger and invoice</text>
+  <rect x="570" y="510" width="275" height="44" rx="7" class="card"/>
+  <text x="582" y="529" class="file">lib/invoice.js</text>
+  <text x="582" y="547" class="detail">Recomputes and renders printable HTML</text>
+  <rect x="570" y="561" width="275" height="44" rx="7" class="card"/>
+  <text x="582" y="580" class="file">lib/store.js</text>
+  <text x="582" y="598" class="detail">Reads and rewrites the JSON file</text>
+  <path class="edge" d="M708 606V628"/>
+  <rect x="570" y="628" width="275" height="71" rx="9" class="card"/>
+  <text x="582" y="652" class="file">data/db.json</text>
+  <text x="582" y="673" class="detail">Products, orders, customers, settlements,</text>
+  <text x="582" y="691" class="detail">audit log and ID counters</text>
+
+  <rect x="879" y="137" width="289" height="562" rx="12" fill="#eaf3f7" stroke="#bdd3de"/>
+  <path d="M901 163V643" fill="none" stroke="#93b8c6" stroke-width="2"/>
+  <g>
+    <circle cx="901" cy="162" r="12" class="bubble"/><text x="901" y="167" class="number">1</text>
+    <text x="922" y="166" class="step">Submit checkout</text>
+    <text x="922" y="185" class="detail">public/js/app.js calls post()</text>
+    <text x="922" y="203" class="detail">Express routes POST /api/orders</text>
+
+    <circle cx="901" cy="234" r="12" class="bubble"/><text x="901" y="239" class="number">2</text>
+    <text x="922" y="238" class="step">Load and check items</text>
+    <text x="922" y="257" class="detail">store.read() loads data/db.json</text>
+    <text x="922" y="275" class="detail">inventory.find() and inventory.check()</text>
+
+    <circle cx="901" cy="306" r="12" class="bubble"/><text x="901" y="311" class="number">3</text>
+    <text x="922" y="310" class="step">Price the cart</text>
+    <text x="922" y="329" class="detail">coupons.validate() if a code is present</text>
+    <text x="922" y="347" class="detail">pricing.computeTotals() prorates the</text>
+    <text x="922" y="365" class="detail">discount and taxes each line by HSN</text>
+
+    <circle cx="901" cy="396" r="12" class="bubble"/><text x="901" y="401" class="number">4</text>
+    <text x="922" y="400" class="step">Apply credit and reserve stock</text>
+    <text x="922" y="419" class="detail">ledger.chargeOrderToKhata() for credit</text>
+    <text x="922" y="437" class="detail">inventory.reserve() for all orders</text>
+
+    <circle cx="901" cy="468" r="12" class="bubble"/><text x="901" y="473" class="number">5</text>
+    <text x="922" y="472" class="step">Add the order</text>
+    <text x="922" y="491" class="detail">orders.add() allocates ID and uses</text>
+    <text x="922" y="509" class="detail">dates.today(); keeps items and totals</text>
+
+    <circle cx="901" cy="540" r="12" class="bubble"/><text x="901" y="545" class="number">6</text>
+    <text x="922" y="544" class="step">Persist the changes</text>
+    <text x="922" y="563" class="detail">store.appendAudit() adds ORDER_CREATED</text>
+    <text x="922" y="581" class="detail">store.write() saves order, stock, audit,</text>
+    <text x="922" y="599" class="detail">ID counter and any Khata balance change</text>
+
+    <circle cx="901" cy="642" r="12" class="bubble"/><text x="901" y="647" class="number">7</text>
+    <text x="922" y="646" class="step">Return the order</text>
+    <text x="922" y="665" class="detail">HTTP 201 with order JSON</text>
+    <text x="922" y="683" class="detail">Browser displays an invoice link</text>
+  </g>
+
+  <rect x="32" y="721" width="1136" height="52" rx="9" class="card"/>
+  <text x="48" y="743" class="step">Printable invoice</text>
+  <text x="48" y="762" class="detail">GET /orders/:id/invoice → server.js → store.read() and orders.get() → invoice.render() → invoice.computeInvoiceFigures() → HTML</text>
+</svg>
